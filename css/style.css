@@ -1,0 +1,1360 @@
+:root {
+    /* Premium Islamic SaaS Palette - Deep Green & Gold */
+    --primary-emerald: #0b3d2c;
+    /* Deeper, more luxurious green */
+    --emerald-light: #188663;
+    /* Brighter accent green */
+    --gold-accent: #e5b35c;
+    /* Elegant muted gold */
+    --gold-glow: #fad689;
+    --cream-bg: #f9fdfa;
+    /* Slightly minty cream */
+    --slate-text: #172a24;
+
+    --primary-color: var(--primary-emerald);
+    --secondary-color: var(--gold-accent);
+    --accent-color: #bd906e;
+
+    --bg-light: var(--cream-bg);
+    --bg-dark: #071c14;
+    /* Very dark green for dark mode */
+    --text-light: var(--slate-text);
+    --text-dark: #f0fdf7;
+
+    /* Advanced Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 12px 40px 0 rgba(11, 61, 44, 0.08);
+
+    --shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -5px rgba(0, 0, 0, 0.05);
+    --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body.dark-mode {
+    --bg-light: #020617;
+    --text-light: #f8fafc;
+    --glass-bg: rgba(15, 23, 42, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes backgroundZoom {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: var(--text-light);
+    line-height: 1.6;
+    transition: var(--transition);
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../assets/mosque_bg.png') no-repeat center center;
+    background-size: cover;
+    z-index: -2;
+    animation: backgroundZoom 30s ease-in-out infinite;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(253, 251, 247, 0.9) 0%, rgba(253, 251, 247, 0.7) 100%);
+    z-index: -1;
+    transition: background 0.5s ease;
+}
+
+body.dark-mode::after {
+    background: linear-gradient(135deg, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.8) 100%);
+}
+
+body.dark-mode {
+    --text-light: #f0fdf7;
+    --primary-color: #bbf7d0;
+    --secondary-color: #fad689;
+    --glass-bg: rgba(7, 28, 20, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .surah-card,
+body.dark-mode .ayah-box,
+body.dark-mode .dua-item-card,
+body.dark-mode .dua-card,
+body.dark-mode .law-card,
+body.dark-mode .premium-feature-card,
+body.dark-mode .gadget-card {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border: 2px solid var(--gold-accent) !important;
+    /* Vibrant border for visibility */
+    box-shadow: 0 0 15px rgba(229, 179, 92, 0.2);
+}
+
+body.dark-mode .surah-meta span {
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .feature-card:hover,
+body.dark-mode .surah-card:hover {
+    background: var(--secondary-color) !important;
+    color: #0f172a !important;
+}
+
+body.dark-mode .feature-card:hover *,
+body.dark-mode .surah-card:hover * {
+    color: #0f172a !important;
+}
+
+body.dark-mode .autocomplete-item:hover {
+    color: #0f172a !important;
+}
+
+body.dark-mode .btn-secondary {
+    border-color: var(--gold-accent);
+    color: var(--gold-accent);
+}
+
+body.dark-mode .btn-secondary:hover {
+    background: rgba(229, 179, 92, 0.1);
+}
+
+/* Glassmorphism Classes */
+.glass-bg {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Layout Utilities - Increased Spacing */
+.section-padding {
+    padding: 140px 8%;
+}
+
+.max-width {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    color: var(--primary-emerald);
+}
+
+body.dark-mode .section-title {
+    color: var(--emerald-light);
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-bottom: 4rem;
+    max-width: 700px;
+}
+
+/* Header Styles */
+#main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary-emerald);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background: var(--emerald-light);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary-emerald);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    border: 2px solid var(--primary-emerald);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: rgba(6, 78, 59, 0.05);
+    transform: translateY(-3px);
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--gold-accent);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px 10px;
+}
+
+.btn-text:hover {
+    color: var(--gold-glow);
+    text-decoration: underline;
+}
+
+/* Home Components - Elegance and Space */
+.hero-section {
+    min-height: 90vh;
+    /* Taller hero section */
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 5rem;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.premium-feature-card {
+    background: var(--glass-bg);
+    padding: 3rem 2rem;
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+.premium-feature-card:hover {
+    transform: translateY(-10px);
+    background: white;
+}
+
+body.dark-mode .premium-feature-card:hover {
+    background: rgba(30, 41, 59, 1);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    animation: floatElement 6s ease-in-out infinite;
+}
+
+.feature-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-top: 5rem;
+}
+
+.law-preview-flex {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.bg-emerald-dark,
+footer {
+    background: var(--primary-emerald) !important;
+    color: white;
+}
+
+.glass-bg-dark {
+    background: rgba(11, 61, 44, 0.04);
+}
+
+body.dark-mode .glass-bg-dark {
+    background: rgba(2, 6, 23, 0.4);
+}
+
+.glass-bg-emerald {
+    background: rgba(16, 185, 129, 0.05);
+}
+
+body.dark-mode .glass-bg-emerald {
+    background: rgba(16, 185, 129, 0.1);
+}
+
+/* Redesigned Search Demo */
+.search-demo-box {
+    padding: 4rem;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 40px;
+}
+
+.search-wrapper {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+#global-search-input,
+#law-search {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    border: 2px solid var(--primary-color);
+    outline: none;
+    font-size: 1rem;
+    background: var(--glass-bg);
+    color: var(--text-light);
+}
+
+/* Search Container - Premium Refinement */
+#global-search-container {
+    padding: 2rem;
+    margin: 3rem auto;
+    max-width: 900px;
+    border-radius: 30px;
+    background: white;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+body.dark-mode #global-search-container {
+    background: rgba(30, 41, 59, 1);
+}
+
+#global-search-container:focus-within {
+    box-shadow: 0 25px 60px rgba(6, 78, 59, 0.15);
+    transform: scale(1.02);
+}
+
+#global-search-input {
+    border: none;
+    font-size: 1.2rem;
+    padding: 1.2rem 2rem;
+}
+
+body.dark-mode #global-search-input {
+    background: transparent;
+}
+
+#search-btn {
+    background: var(--primary-emerald);
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+    border-radius: 20px;
+}
+
+#search-btn:hover {
+    background: var(--emerald-light);
+}
+
+/* Header Refinement */
+.logo h1 {
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, var(--primary-emerald), var(--gold-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    transition: var(--transition);
+    font-size: 1.05rem;
+    opacity: 0.7;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    opacity: 1;
+    color: var(--primary-emerald) !important;
+    border-bottom: 2px solid var(--gold-accent);
+}
+
+body.dark-mode .nav-links li a:hover,
+body.dark-mode .nav-links li a.active {
+    color: var(--emerald-light) !important;
+}
+
+.page-view {
+    display: none;
+}
+
+.page-view.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Home Components */
+.hero-section {
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.feature-card {
+    padding: 3rem 2rem;
+    background: var(--glass-bg);
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.8s ease-out backwards;
+}
+
+.feature-grid .feature-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.feature-grid .feature-card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.feature-grid .feature-card:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+.feature-grid .feature-card:nth-child(4) {
+    animation-delay: 0.7s;
+}
+
+.feature-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    background: var(--primary-emerald);
+    color: white;
+    box-shadow: 0 20px 40px rgba(11, 61, 44, 0.2);
+}
+
+/* Surah Index Styles */
+.surah-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.surah-card {
+    padding: 1.8rem;
+    border-radius: 15px;
+    background: var(--glass-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+    animation: fadeIn 0.6s ease-out backwards;
+}
+
+.surah-grid .surah-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.surah-grid .surah-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.surah-grid .surah-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.surah-grid .surah-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.surah-grid .surah-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.surah-grid .surah-card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.surah-card:hover {
+    background: var(--primary-emerald);
+    color: white;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(11, 61, 44, 0.2);
+    border-color: var(--gold-accent);
+}
+
+.surah-card:hover .surah-meta span {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.surah-card:hover .type-badge {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.surah-meta {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 5px;
+    display: flex;
+    gap: 15px;
+}
+
+.type-badge {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.surah-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+}
+
+/* Ayah List Styles */
+.ayah-container {
+    margin-top: 2rem;
+}
+
+.ayah-box {
+    margin-bottom: 2rem;
+    padding: 2.5rem 2rem;
+    background: var(--glass-bg);
+    border-radius: 20px;
+    text-align: right;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.ayah-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.bookmark-btn {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: all 0.2s ease;
+    z-index: 5;
+}
+
+.bookmark-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.bookmark-btn.active {
+    opacity: 1;
+    color: #ffd700;
+}
+
+.ayah-text-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    color: #1a2e35;
+    /* Dark Slate Emerald */
+    line-height: 3;
+    direction: rtl;
+}
+
+body.dark-mode .ayah-text-arabic {
+    color: #9cd4b0;
+    /* Light Emerald for Dark Mode */
+}
+
+.translation-box {
+    text-align: left;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-family: 'Outfit', sans-serif;
+    margin-top: 1rem;
+}
+
+.translation-box.urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    text-align: right;
+    font-size: 1.5rem;
+    line-height: 2.5;
+    color: var(--primary-color);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Dua and Law Library */
+.dua-grid,
+.law-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.dua-card,
+.law-card {
+    padding: 2rem;
+    background: var(--glass-bg);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    background: var(--secondary-color);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Reciter Selector */
+.reciter-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.reciter-btn {
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    opacity: 0.7;
+    margin-bottom: 0;
+}
+
+.reciter-btn:hover {
+    opacity: 1;
+    border-color: var(--gold-accent);
+}
+
+.reciter-btn.active {
+    opacity: 1;
+    background: var(--primary-emerald) !important;
+    color: white !important;
+    border-color: var(--gold-accent);
+    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.3);
+}
+
+
+/* Audio Buttons */
+.play-btn {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-left: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    background: var(--secondary-color);
+}
+
+.audio-active {
+    animation: audioPulse 1.5s infinite;
+    background: var(--secondary-color) !important;
+}
+
+@keyframes audioPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(247, 178, 103, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(247, 178, 103, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(247, 178, 103, 0);
+    }
+}
+
+.surah-header-main button {
+    margin: 10px 5px;
+}
+
+body.dark-mode .surah-card h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .dua-card h3,
+body.dark-mode .law-card h3 {
+    color: #ffffff !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatElement {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        /* Hide nav links on mobile or use a hamburger menu */
+    }
+
+    #global-search-container {
+        padding: 2rem 5%;
+    }
+}
+
+/* RTL Layout Support */
+.rtl-layout {
+    text-align: right;
+}
+
+.rtl-layout .nav-links {
+    flex-direction: row-reverse;
+}
+
+.rtl-layout .header-actions {
+    flex-direction: row-reverse;
+}
+
+.rtl-layout .translation-box.urdu {
+    text-align: right;
+    font-family: 'Noto Nastaliq Urdu', serif;
+}
+
+/* Footer Styles - Premium 2025 */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 5rem;
+    padding-top: 3rem;
+}
+
+.footer-brand p {
+    max-width: 400px;
+}
+
+.footer-links h4 {
+    margin-bottom: 2rem;
+    color: var(--gold-accent);
+    font-size: 1.2rem;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 1rem;
+}
+
+.footer-links ul li a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.footer-links ul li a:hover {
+    opacity: 1;
+    color: var(--gold-glow);
+    padding-left: 5px;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 60px 5%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Gadgets Grid */
+.gadgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.gadget-card {
+    text-align: center;
+    border: 1px solid var(--glass-border);
+}
+
+.date-display p {
+    margin: 5px 0;
+}
+
+#hijri-date {
+    font-size: 1.4rem;
+    color: var(--gold-accent);
+    font-weight: 700;
+}
+
+.prayer-times-placeholder {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--glass-border);
+}
+
+/* Feedback Bar */
+.feedback-container {
+    background: var(--glass-bg);
+    padding: 3rem;
+    border-radius: 40px;
+    border: 1px solid var(--gold-accent);
+}
+
+.feedback-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.feedback-input {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+    max-width: 600px;
+}
+
+.feedback-input input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    background: white;
+}
+
+body.dark-mode .feedback-input input {
+    background: rgba(15, 23, 42, 0.5);
+    color: white;
+}
+
+/* Category Separation Refinement */
+.glass-bg-dark {
+    background: rgba(6, 78, 59, 0.05);
+}
+
+body.dark-mode .glass-bg-dark {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Toast/Notification */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--primary-emerald);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ═══════════════════════════════════════
+   Category-Grouped Dua & Law Layout
+═══════════════════════════════════════ */
+
+/* Filter Bar */
+.category-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--glass-bg);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.category-filter-bar .category-badge {
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 0;
+    border: 2px solid transparent;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+}
+
+.category-filter-bar .category-badge:hover {
+    border-color: var(--gold-accent);
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.category-filter-bar .category-badge.active-cat {
+    background: var(--primary-emerald) !important;
+    color: white !important;
+    border-color: var(--gold-accent);
+    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.3);
+    opacity: 1;
+}
+
+/* Category Section */
+.dua-category-section {
+    margin-bottom: 3rem;
+}
+
+.category-section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.08), rgba(180, 144, 0, 0.05));
+    border-left: 4px solid var(--gold-accent);
+    border-radius: 0 16px 16px 0;
+    margin-bottom: 1.5rem;
+}
+
+body.dark-mode .category-section-header {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.2), rgba(180, 144, 0, 0.1));
+}
+
+.category-section-header .category-icon {
+    font-size: 1.6rem;
+}
+
+.category-section-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+body.dark-mode .category-section-header h3 {
+    color: var(--text-light);
+}
+
+.cat-count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    background: var(--gold-accent);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* Cards Grid */
+.dua-cards-grid,
+.law-knowledge-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Expandable Card */
+.dua-item-card {
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.dua-item-card:hover {
+    border-color: var(--gold-accent);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.dua-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.dua-card-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+body.dark-mode .dua-card-header h4 {
+    color: var(--text-light);
+}
+
+.expand-icon {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold-accent);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 1rem;
+    line-height: 1;
+}
+
+/* The body is hidden by default */
+.dua-card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 1.5rem;
+    border-top: 1px solid transparent;
+}
+
+/* When expanded */
+.dua-item-card.expanded .dua-card-body {
+    max-height: 600px;
+    padding: 1.2rem 1.5rem 1.5rem;
+    border-top-color: var(--glass-border);
+}
+
+.dua-item-card.expanded .expand-icon {
+    transform: rotate(45deg);
+    color: var(--primary-emerald);
+}
+
+.dua-item-card.expanded .dua-card-header {
+    background: rgba(6, 78, 59, 0.05);
+}
+
+@media (max-width: 768px) {
+    .dua-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-filter-bar {
+        padding: 1rem;
+    }
+}
+
+/* ------------------------------------- */
+/* Interactive UI: Custom animated cursor */
+/* ------------------------------------- */
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+
+    .custom-cursor {
+        width: 30px;
+        height: 35px;
+        background: var(--gold-accent);
+        position: fixed;
+        pointer-events: none;
+        z-index: 999999;
+        top: 0;
+        left: 0;
+        transform: translate(-100%, -50%);
+        /* Tip (100%, 50%) aligned with mouse */
+        transition: transform 0.15s ease-out, background 0.3s ease;
+        mix-blend-mode: difference;
+        clip-path: polygon(0% 0%, 100% 50%, 0% 100%, 25% 50%);
+        /* Stylized Arrow Shape */
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        /* Visibility on dark backgrounds */
+        box-shadow: 0 0 10px var(--gold-accent);
+    }
+
+    .custom-cursor.hovering {
+        transform: translate(-100%, -50%) scale(1.4);
+        background: var(--primary-emerald);
+    }
+}
+
+/* ------------------------------------- */
+/* Interactive UI: Card Hover Animations */
+/* ------------------------------------- */
+.feature-card,
+.surah-card,
+.dua-item-card,
+.dua-card,
+.law-card,
+.gadget-card,
+.premium-feature-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Make all cards turn dark green on hover */
+.feature-card:hover,
+.surah-card:hover,
+.dua-item-card:hover,
+.dua-card:hover,
+.law-card:hover,
+.gadget-card:hover,
+.premium-feature-card:hover {
+    background: var(--primary-emerald) !important;
+    color: white !important;
+}
+
+.feature-card:hover *,
+.surah-card:hover *,
+.dua-item-card:hover *,
+.dua-card:hover *,
+.law-card:hover *,
+.gadget-card:hover *,
+.premium-feature-card:hover * {
+    color: white !important;
+    /* ensure readable text */
+}
+
+/* Inject praying children illustration using ::after */
+.praying-kids-hover::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    right: 15px;
+    width: 130px;
+    height: 130px;
+    background: url('../assets/praying_kids.png') no-repeat center bottom;
+    background-size: contain;
+    opacity: 0;
+    /* Advanced bounce transition */
+    transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    z-index: 5;
+    filter: drop-shadow(0 0 15px rgba(230, 185, 128, 0.4));
+}
+
+.praying-kids-hover:hover::after {
+    bottom: -10px;
+    opacity: 1;
+    transform: scale(1.05);
+    /* Slight pop-out effect */
+}
+
+/* ------------------------------------- */
+/* Interactive UI: Advanced Cursor Tail */
+/* ------------------------------------- */
+.cursor-tail {
+    width: 15px;
+    height: 15px;
+    background: var(--gold-accent);
+    position: fixed;
+    pointer-events: none;
+    z-index: 999998;
+    /* Just below main cursor */
+    top: 0;
+    left: 0;
+    transform: translate(-100%, -50%);
+    opacity: 0.8;
+    /* Blur and emboss filter */
+    filter: blur(4px) drop-shadow(0px 0px 8px var(--primary-emerald));
+    transition: width 0.2s, height 0.2s, opacity 0.5s;
+    mix-blend-mode: difference;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    clip-path: polygon(0% 0%, 100% 50%, 0% 100%, 25% 50%);
+    /* Match main arrow */
+}
+
+/* ------------------------------------- */
+/* Advanced UI: New User-Friendly Features */
+/* ------------------------------------- */
+
+/* Scroll Progress Bar */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(to right, var(--gold-accent), var(--gold-glow));
+    z-index: 10001;
+    /* Above header */
+    transition: width 0.1s;
+}
+
+/* Back to Top Button */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-emerald);
+    color: white;
+    border: 2px solid var(--gold-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#back-to-top:hover {
+    background: var(--gold-accent);
+    color: var(--primary-emerald);
+    transform: translateY(-5px);
+}
+
+/* Audio Pulse Animation */
+@keyframes audioPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(229, 179, 92, 0.7);
+    }
+
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(229, 179, 92, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(229, 179, 92, 0);
+    }
+}
+
+.audio-pulse-active {
+    animation: audioPulse 2s infinite;
+}

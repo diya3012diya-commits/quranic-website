@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Quran Premium - Explore. Learn. Research.</title>
+    <meta name="description"
+        content="A premium Quranic web app for exploring, learning, and researching Quran, Duas, and Laws.">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="light-mode">
+    <div id="scroll-progress"></div>
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <button id="back-to-top" title="Go to top">↑</button>
+    <div id="app">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="logo">
+                <span class="icon">📖</span>
+                <h1>Al-Quran <span class="premium-badge">Premium</span></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" data-page="home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#" data-page="smart-search" data-i18n="nav_search">Search</a></li>
+                    <li><a href="#" data-page="surah-explorer" data-i18n="nav_explorer">Explorer</a></li>
+                    <li><a href="#" data-page="dua-library" data-i18n="nav_duas">Duas</a></li>
+                    <li><a href="#" data-page="quranic-laws" data-i18n="nav_laws">Laws</a></li>
+                    <li><a href="#" data-page="namaz" data-i18n="nav_namaz">Namaz</a></li>
+                    <li><a href="#" data-page="prophets" data-i18n="nav_prophets">Prophets</a></li>
+                    <li><a href="#" data-page="bookmarks" data-i18n="nav_bookmarks">Bookmarks</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+                <div class="lang-selector">
+                    <select id="lang-select">
+                        <option value="en">English</option>
+                        <option value="ur">Urdu</option>
+                        <option value="ar">Arabic</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section (Now integrated into Homepage) -->
+        <!-- Will be moved inside its section below -->
+
+        <!-- Content Area -->
+        <main id="main-content">
+            <!-- Dynamic Content Injected Here -->
+            <div id="view-home" class="page-view active">
+                <!-- Hero Section -->
+                <section class="hero-section section-padding">
+                    <div class="max-width">
+                        <h1 class="section-title" data-i18n="hero_title">Experience the Divine Guidance</h1>
+                        <p class="section-subtitle" data-i18n="hero_subtitle">A premium, modern platform for exploring
+                            the Holy Quran, Islamic
+                            Laws, and authentic Duas with a high-end SaaS experience.</p>
+                        <div class="hero-cta">
+                            <button class="btn-primary" data-i18n="hero_btn_start"
+                                onclick="document.getElementById('smart-search').scrollIntoView({behavior: 'smooth'})">Start
+                                Search</button>
+                            <button class="btn-secondary" data-i18n="hero_btn_browse"
+                                onclick="window.navigate('surahs')">Browse Surahs</button>
+                            <button class="btn-secondary" data-i18n="hero_btn_duas"
+                                onclick="window.navigate('duas')">Browse Duas</button>
+                            <button class="btn-secondary" data-i18n="hero_btn_laws"
+                                onclick="window.navigate('laws')">Browse Laws</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Smart Search Demo -->
+                <section id="smart-search" class="section-padding glass-bg-dark">
+                    <div class="max-width text-center">
+                        <h2 class="section-title" data-i18n="search_title">Smart Quranic Search</h2>
+                        <p class="section-subtitle" data-i18n="search_subtitle">Find any Ayah, Surah, or Topic instantly
+                            using our intelligent fuzzy
+                            matching system.</p>
+
+                        <div id="global-search-container" class="glass-bg">
+                            <div class="search-wrapper">
+                                <input type="text" id="global-search-input" data-i18n="search_placeholder"
+                                    placeholder="Search Ayah, Surah, Dua or Law..." autocomplete="off">
+                                <div id="search-autocomplete-list" class="autocomplete-items"></div>
+                                <button id="search-btn">🔍</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Surah Explorer Preview -->
+                <section id="surah-explorer" class="section-padding">
+                    <div class="max-width">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                            <h2 class="section-title" style="margin-bottom: 0;">Surah Explorer</h2>
+                            <button class="btn-text" onclick="window.navigate('surahs')">View All Surahs →</button>
+                        </div>
+                        <div class="surah-grid" id="homepage-surah-preview">
+                            <!-- JS will inject top Suras here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dua Library Preview -->
+                <section id="dua-library" class="section-padding glass-bg-emerald">
+                    <div class="max-width">
+                        <h2 class="section-title text-center" data-i18n="dua_section_title">Universal Dua Library</h2>
+                        <p class="section-subtitle text-center" data-i18n="dua_section_subtitle">Explore authenticated
+                            Duas for Shifa, Safar, and daily
+                            life protection.</p>
+                        <div class="feature-grid" id="homepage-dua-preview">
+                            <!-- JS will inject Dua categories here -->
+                        </div>
+                        <div class="text-center" style="margin-top: 3rem;">
+                            <button class="btn-primary" data-i18n="dua_explore_btn"
+                                onclick="window.navigate('duas')">Explore Full Library</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quranic Law Knowledge Base -->
+                <section id="quranic-laws" class="section-padding glass-bg-dark">
+                    <div class="max-width">
+                        <div class="section-header">
+                            <h2 class="section-title" data-i18n="law_section_title">Quranic Law Knowledge Base</h2>
+                            <p class="section-subtitle" data-i18n="law_section_subtitle">A comprehensive legal framework
+                                derived from the Holy Quran,
+                                covering inheritance, commerce, and social ethics.</p>
+                        </div>
+                        <div class="law-preview-flex" id="homepage-law-preview">
+                            <!-- JS will inject Law highlights here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interactive Gadgets -->
+                <section id="quranic-gadgets" class="section-padding">
+                    <div class="max-width">
+                        <h2 class="section-title text-center" data-i18n="gadgets_title">Islamic Interaction Center</h2>
+                        <div class="gadgets-grid">
+                            <!-- Ayah of the Day -->
+                            <div class="premium-feature-card gadget-card" id="ayah-of-the-day">
+                                <span class="feature-icon">📖</span>
+                                <h4 data-i18n="ayah_of_day">Ayah of the Day</h4>
+                                <div id="daily-ayah-content">
+                                    <p class="ayah-text-arabic" id="daily-ayah-ar">Loading...</p>
+                                    <p class="ayah-text-translation" id="daily-ayah-en">Fetching inspiration...</p>
+                                    <span class="category-badge" id="daily-ayah-ref">Reference</span>
+                                </div>
+                            </div>
+                            <!-- Islamic Date & Prayer Times -->
+                            <div class="premium-feature-card gadget-card" id="islamic-center">
+                                <span class="feature-icon">🌙</span>
+                                <h4 data-i18n="islamic_center">Islamic Center</h4>
+                                <div class="date-display">
+                                    <p id="hijri-date">Hijri Date</p>
+                                    <p id="gregorian-date">Gregorian Date</p>
+                                </div>
+                                <div class="prayer-times-placeholder">
+                                    <p><span data-i18n="next_prayer">Next Prayer:</span> <span
+                                            id="next-prayer">Calculating...</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Namaz Guide Gadget -->
+                            <div class="premium-feature-card gadget-card" id="namaz-guide-gadget"
+                                onclick="window.navigate('namaz')" style="cursor: pointer;">
+                                <span class="feature-icon">🕌</span>
+                                <h4 data-i18n="namaz_guide_title">Namaz Guide</h4>
+                                <div class="text-center" style="margin-top: 1rem;">
+                                    <p style="opacity: 0.8; margin-bottom: 1rem;">Complete guide to the 5 daily prayers.
+                                    </p>
+                                    <button class="btn-secondary" style="padding: 0.5rem 1.5rem;">Learn More</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Showcase -->
+                <section id="features-showcase" class="section-padding glass-bg-emerald">
+                    <div class="max-width text-center">
+                        <h2 class="section-title">The Premium Advantage</h2>
+                        <p class="section-subtitle">High-end tools for the modern researcher.</p>
+                        <div class="feature-highlights-grid">
+                            <div class="premium-feature-card">
+                                <span class="feature-icon">🎙️</span>
+                                <h4>Al-Sudais Audio</h4>
+                                <p>Authentic recitation by the Imam of Haram.</p>
+                            </div>
+                            <div class="premium-feature-card">
+                                <span class="feature-icon">✒️</span>
+                                <h4>Kanzul Iman</h4>
+                                <p>Authentic translation by Imam Ahmad Raza Khan.</p>
+                            </div>
+                            <div class="premium-feature-card">
+                                <span class="feature-icon">🌑</span>
+                                <h4>Modern Dark Mode</h4>
+                                <p>Optimized for focused night reading.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="view-surahs" class="page-view">
+                <div class="surah-grid" id="surah-index-list">
+                    <!-- Global Surah list -->
+                </div>
+            </div>
+
+            <div id="view-surah-detail" class="page-view">
+                <div class="surah-header glass-bg">
+                    <button id="back-to-index" class="btn-text" data-i18n="back_btn">← Back</button>
+                    <div id="surah-info-full"></div>
+                </div>
+                <div id="ayah-list-container" class="ayah-container">
+                    <!-- Ayahs go here -->
+                </div>
+            </div>
+
+            <!-- Dedicated Dua Module -->
+            <div id="view-duas" class="page-view">
+                <section class="section-padding">
+                    <div class="max-width">
+                        <div class="section-header text-center">
+                            <h2 class="section-title" data-i18n="dua_module_title">Thematic Quranic Duas</h2>
+                            <p class="section-subtitle" data-i18n="dua_module_subtitle">Find relevant Duas by topic
+                                including Health, Travel, Patience,
+                                and more.</p>
+                            <div class="search-container" style="max-width: 600px; margin: 2rem auto;">
+                                <input type="text" id="dua-module-search" data-i18n="dua_search_placeholder"
+                                    placeholder="Search Duas by topic or keyword..."
+                                    oninput="window.handleDuaSearch(this.value)">
+                            </div>
+                        </div>
+                        <div class="dua-categories-grid" id="dua-module-list">
+                            <!-- JS will inject categorized Duas here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Dedicated Law Module -->
+            <div id="view-laws" class="page-view">
+                <section class="section-padding">
+                    <div class="max-width">
+                        <div class="section-header text-center">
+                            <h2 class="section-title" data-i18n="law_module_title">Quranic Law Knowledge Base</h2>
+                            <p class="section-subtitle" data-i18n="law_module_subtitle">A legal lighthouse for
+                                Inheritance, Trade, Marriage, and social
+                                justice.</p>
+                            <div class="search-container" style="max-width: 600px; margin: 2rem auto;">
+                                <input type="text" id="law-module-search" data-i18n="law_search_placeholder"
+                                    placeholder="Search laws (e.g. Inheritance, Debt)..."
+                                    oninput="window.handleLawSearch(this.value)">
+                            </div>
+                        </div>
+                        <div class="law-knowledge-grid" id="law-module-list">
+                            <!-- JS will inject detailed laws here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Dedicated Namaz Module -->
+            <div id="view-namaz" class="page-view">
+                <section class="section-padding">
+                    <div class="max-width">
+                        <div class="section-header text-center">
+                            <h2 class="section-title" data-i18n="namaz_title">The 5 Daily Prayers (Namaz)</h2>
+                            <p class="section-subtitle" data-i18n="namaz_subtitle">Complete information regarding the
+                                timings, Rakaats, and benefits of the obligatory prayers.</p>
+                        </div>
+                        <div class="namaz-grid" id="namaz-module-list"
+                            style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <!-- JS will inject Namaz details here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Prophets (Anbiya) Module -->
+            <div id="view-prophets" class="page-view">
+                <section class="section-padding">
+                    <div class="max-width">
+                        <div class="section-header text-center">
+                            <h2 class="section-title">Stories of the Prophets (Qisas al-Anbiya)</h2>
+                            <p class="section-subtitle">Discover the lives and miraculous stories of the messengers of
+                                Allah mentioned in the Holy Quran.</p>
+                        </div>
+                        <div id="prophets-list" class="dua-cards-grid"
+                            style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <!-- JS will inject Prophets data here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bookmarks Module -->
+            <div id="view-bookmarks" class="page-view">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="bookmarks_title">My Bookmarks</h2>
+                </div>
+                <div id="bookmarks-list" class="surah-grid">
+                    <!-- Bookmarks will appear here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Feedback & Suggestions Bar -->
+        <section id="feedback-bar" class="section-padding">
+            <div class="max-width feedback-container">
+                <div class="feedback-flex">
+                    <div class="feedback-text">
+                        <h3>Suggestions & Feedback</h3>
+                        <p>Help us improve your spiritual research experience.</p>
+                    </div>
+                    <div class="feedback-input">
+                        <input type="text" id="user-suggestion" placeholder="Your suggestions here...">
+                        <button class="btn-primary" onclick="window.submitFeedback()">Send Feedback</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium 2025 Footer -->
+        <footer class="section-padding bg-emerald-dark">
+            <div class="max-width footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <h1
+                            style="background: white; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                            Al-Quran Premium</h1>
+                    </div>
+                    <p style="margin-top: 1rem; opacity: 0.8;">A modern gateway to the Holy Quran, providing deep
+                        research tools and spiritual insights with a 2025 premium digital experience.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Internal Navigation</h4>
+                    <ul>
+                        <li><a href="#" onclick="window.navigate('home')">Homepage</a></li>
+                        <li><a href="#" onclick="window.navigate('surahs')">Surah Index</a></li>
+                        <li><a href="#" onclick="window.navigate('duas')">Daily Duas</a></li>
+                        <li><a href="#" onclick="window.navigate('laws')">Quranic Laws</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Research Tools</h4>
+                    <ul>
+                        <li><a href="#" onclick="window.navigate('smart-search')">Smart Search</a></li>
+                        <li><a href="#">Audio Recitations</a></li>
+                        <li><a href="#">Urdu Translations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-bottom"
+                    style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; margin-top: 4rem; opacity: 0.6; text-align: center;">
+                    <p>© 2025 Al-Quran Premium. Guided by Faith, Built for the Future.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+    <script src="js/data_overviews.js"></script>
+    <script src="js/quran.js"></script>
+    <script src="js/duas.js"></script>
+    <script src="js/laws.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
